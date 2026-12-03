@@ -1,0 +1,2840 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phiếu học tập Bài 16: Ngôn ngữ lập trình bậc cao và Python – Tin học 10</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono (hỗ trợ đầy đủ tiếng Việt) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- html2canvas để xuất bản tóm tắt thành ảnh PNG nộp Padlet -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"
+    defer
+  ></script>
+
+  <style>
+    :root {
+      --bg-page: #DAC7BA;
+      --bg-card: rgba(255, 255, 255, 0.96);
+      --bg-subtle: #F1F5F9;
+      --text-main: #1E293B;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border: #DFD3C8;
+      --border-strong: #CBD5E1;
+
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --primary-soft: #EFF6FF;
+      --primary-border: #BFDBFE;
+
+      --sec1-accent: #2563EB;
+      --sec1-pastel: #EFF6FF;
+      --sec1-border: #DBEAFE;
+
+      --sec2-accent: #0D9488;
+      --sec2-pastel: #F0FDFA;
+      --sec2-border: #CCFBF1;
+
+      --sec3-accent: #4F46E5;
+      --sec3-pastel: #EEF2FF;
+      --sec3-border: #E0E7FF;
+
+      --success-text: #15803D;
+      --success-bg: #F0FDF4;
+      --success-border: #BBF7D0;
+
+      --warn-text: #B45309;
+      --warn-bg: #FFFBEB;
+      --warn-border: #FDE68A;
+
+      --danger-text: #B91C1C;
+      --danger-bg: #FEF2F2;
+      --danger-bg-hover: #FEE2E2;
+      --danger-border: #FECACA;
+
+      --font-sans: 'Inter', 'Source Sans 3', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, monospace;
+
+      --shadow-card: 0 4px 14px rgba(87, 62, 43, 0.08);
+      --radius-card: 12px;
+      --radius-input: 9px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-main);
+      background-color: #DAC7BA;
+      overflow-x: clip;
+    }
+
+    /* ================= NOEL BACKGROUND & SNOW CANVAS ================= */
+    .noel-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: #DAC7BA url('images/noel_paper.jpg') repeat;
+      overflow: hidden;
+    }
+
+    .noel-corner {
+      position: absolute;
+      pointer-events: none;
+      -webkit-user-select: none;
+      user-select: none;
+      height: auto;
+    }
+
+    .noel-tl {
+      top: var(--header-h, 88px);
+      left: 0;
+      width: 150px;
+    }
+
+    .noel-tr {
+      top: var(--header-h, 88px);
+      right: 0;
+      width: 184px;
+    }
+
+    .noel-bl {
+      bottom: 0;
+      left: 0;
+      width: 118px;
+    }
+
+    .noel-br {
+      bottom: 0;
+      right: 0;
+      width: 124px;
+    }
+
+    .snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 35;
+    }
+
+    #app-shell {
+      position: relative;
+      z-index: 2;
+      background: transparent;
+      min-height: 100vh;
+    }
+
+    code,
+    .code-input {
+      font-family: var(--font-mono);
+      font-variant-ligatures: none;
+    }
+
+    /* ================= STICKY HEADER & QUICK NAV ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 253, 250, 0.96);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(87, 62, 43, 0.08);
+    }
+
+    .header-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 13px 20px;
+    }
+
+    .header-top {
+      display: grid;
+      grid-template-columns: minmax(92px, 1fr) minmax(0, auto) minmax(92px, 1fr);
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-title {
+      grid-column: 2;
+      margin: 0;
+      min-width: 0;
+      text-align: center;
+      text-wrap: balance;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #C81E1E;
+    }
+
+    .header-controls {
+      grid-column: 3;
+      justify-self: end;
+      display: flex;
+      align-items: center;
+    }
+
+    .btn-reset {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--danger-text);
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-radius: 9px;
+      padding: 6px 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-reset:hover {
+      background: var(--danger-bg-hover);
+      border-color: #FCA5A5;
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    .main-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 22px 20px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .scroll-anchor {
+      scroll-margin-top: 96px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    /* ================= STUDENT INFO CARD ================= */
+    .student-card {
+      padding: 20px 24px;
+      border-top: 3.5px solid var(--primary);
+    }
+
+    .card-heading {
+      margin: 0 0 14px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .req-star {
+      color: #DC2626;
+      margin-left: 2px;
+    }
+
+    .text-input,
+    .textarea-input,
+    .select-input {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--text-main);
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-input);
+      padding: 9px 12px;
+    }
+
+    .text-input.code-input {
+      font-family: var(--font-mono);
+      font-size: 14.5px;
+      background: #F8FAFC;
+    }
+
+    .text-input::placeholder,
+    .textarea-input::placeholder {
+      color: #94A3B8;
+    }
+
+    .text-input:focus,
+    .textarea-input:focus,
+    .select-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .textarea-input {
+      min-height: 98px;
+      resize: vertical;
+    }
+
+    .field-error-msg {
+      display: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--danger-text);
+    }
+
+    .has-error .text-input {
+      border-color: #EF4444;
+      background: #FEF2F2;
+    }
+
+    .has-error .field-error-msg {
+      display: block;
+    }
+
+    /* ================= SECTION CARDS ================= */
+    .section-header {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-1 .section-header {
+      background: var(--sec1-pastel);
+      border-bottom-color: var(--sec1-border);
+    }
+
+    .section-2 .section-header {
+      background: var(--sec2-pastel);
+      border-bottom-color: var(--sec2-border);
+    }
+
+    .section-3 .section-header {
+      background: var(--sec3-pastel);
+      border-bottom-color: var(--sec3-border);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 18.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .section-body {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ================= LEARNING RESOURCES ================= */
+    .resource-block {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .resource-subcaption {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      background: #FFFFFF;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 14.5px;
+    }
+
+    .compare-table th {
+      text-align: left;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      background: #F1F5F9;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .col-lang { width: 24%; }
+    .col-example { width: 34%; }
+    .col-feature { width: 42%; }
+
+    .compare-table td {
+      padding: 11px 14px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .compare-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .lang-name {
+      font-weight: 700;
+      display: block;
+    }
+
+    .lang-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .code-snippet-box {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.55;
+      background: #F1F5F9;
+      color: #0F172A;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 5px 9px;
+      white-space: pre-wrap;
+    }
+
+    .code-pill {
+      font-family: var(--font-mono);
+      font-size: 0.92em;
+      background: #F1F5F9;
+      color: #0F172A;
+      border: 1px solid #CBD5E1;
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-weight: 500;
+    }
+
+    /* 2-Column 4:3 Textbook Image Grid */
+    .sgk-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .sgk-figure {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sgk-thumb-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: zoom-in;
+      border-radius: 10px;
+    }
+
+    .sgk-thumb-btn:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .sgk-thumb-btn img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .sgk-caption-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 0 2px;
+    }
+
+    .sgk-caption-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .sgk-zoom-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* ================= QUESTION CARDS ================= */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .question-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      background: #FFFFFF;
+    }
+
+    .question-box:focus-within {
+      border-color: #93C5FD;
+    }
+
+    .question-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .question-prompt {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .q-num {
+      font-weight: 700;
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .section-2 .q-num { color: var(--sec2-accent); }
+    .section-3 .q-num { color: var(--sec3-accent); }
+
+    .q-status-pill {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .q-status-pill.is-done {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border-color: var(--success-border);
+    }
+
+    .q-status-pill.is-partial {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    /* Radio Card Options */
+    .radio-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .radio-cards-grid.cols-2 {
+      grid-template-columns: repeat(2, minmax(130px, 220px));
+    }
+
+    .radio-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--text-main);
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .radio-card:hover {
+      border-color: #93C5FD;
+      background: #F8FAFC;
+    }
+
+    .radio-card input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .radio-card:has(input:checked) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: #1E3A8A;
+      font-weight: 600;
+    }
+
+    .sub-field-label {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* Two-column compare textareas (Câu 2.2) */
+    .two-col-inputs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    /* Interactive Python Table (Câu 3.1) */
+    .q3-table-wrap {
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    .q3-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .q3-table th {
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      background: #F1F5F9;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .q3-table th.col-q3-stt { width: 56px; text-align: center; }
+    .col-q3-cmd { width: 34%; }
+    .col-q3-res { width: 33%; }
+    .col-q3-type { width: 28%; }
+
+    .q3-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .q3-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .q3-idx {
+      font-weight: 700;
+      color: var(--text-muted);
+      width: 48px;
+      text-align: center;
+    }
+
+    .q3-cmd-code {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #0F172A;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 5px 10px;
+      white-space: nowrap;
+    }
+
+    .q3-table .text-input,
+    .q3-table .select-input {
+      padding: 8px 10px;
+      font-size: 14.5px;
+    }
+
+    /* ================= SUBMISSION CARD ================= */
+    .submit-card {
+      padding: 20px 24px;
+      background: #FFFFFF;
+      border: 1.5px solid #BFDBFE;
+      text-align: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 24px;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 9px 16px;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+    }
+
+    .feedback-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 9px;
+      font-size: 14.5px;
+      font-weight: 500;
+      text-align: left;
+    }
+
+    .feedback-banner.is-visible {
+      display: block;
+    }
+
+    .feedback-banner.is-success {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+
+    .feedback-banner.is-error {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+    }
+
+    /* ================= LIGHTBOX MODAL ================= */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox-overlay.is-open {
+      display: flex;
+    }
+
+    .lightbox-dialog {
+      max-width: 1120px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(15, 23, 42, 0.85);
+      color: #FFFFFF;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .lightbox-close:hover {
+      background: var(--primary);
+    }
+
+    .lightbox-img {
+      max-width: 94vw;
+      max-height: 82vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      background: #FFFFFF;
+      border-radius: 10px;
+    }
+
+    .lightbox-caption {
+      color: #F8FAFC;
+      font-size: 14.5px;
+      font-weight: 500;
+      text-align: center;
+      background: rgba(15, 23, 42, 0.75);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    /* ================= CONFIRMATION MODAL ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 450px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+
+    .modal-title {
+      margin: 0 0 8px;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .modal-body {
+      margin: 0 0 18px;
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .modal-missing-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--warn-text);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-modal-danger {
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: #DC2626;
+      border: 1px solid #DC2626;
+      border-radius: 9px;
+      padding: 9px 16px;
+      cursor: pointer;
+    }
+
+    .btn-modal-danger:hover {
+      background: #B91C1C;
+    }
+
+    /* ================= OFFSCREEN EXPORT SUMMARY SHEET (960px, NO SGK IMAGES) ================= */
+    #export-wrapper {
+      display: none;
+      width: 960px;
+      pointer-events: none;
+      background: #FFFFFF;
+    }
+
+    .export-sheet {
+      width: 960px;
+      background: #FFFFFF;
+      color: #1E293B;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.55;
+      padding: 32px 36px 28px;
+      border: 1px solid #CBD5E1;
+    }
+
+    .exp-header {
+      border-bottom: 2px solid #2563EB;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    .exp-title {
+      margin: 0 0 12px;
+      font-size: 19px;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.3;
+    }
+
+    .exp-meta-grid {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      border-collapse: collapse;
+    }
+
+    .exp-meta-item {
+      display: table-cell;
+      vertical-align: top;
+      padding: 9px 12px;
+      border-right: 1px solid #E2E8F0;
+    }
+
+    .exp-meta-item:last-child {
+      border-right: none;
+    }
+
+    .exp-meta-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #64748B;
+      margin-bottom: 2px;
+    }
+
+    .exp-meta-val {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1E293B;
+      word-break: break-word;
+    }
+
+    .exp-section {
+      margin-bottom: 16px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .exp-section-title {
+      margin: 0;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      border-bottom: 1px solid #CBD5E1;
+    }
+
+    .exp-sec-1 .exp-section-title { background: #EFF6FF; color: #1D4ED8; }
+    .exp-sec-2 .exp-section-title { background: #F0FDFA; color: #0F766E; }
+    .exp-sec-3 .exp-section-title { background: #EEF2FF; color: #4338CA; }
+
+    .exp-q-list {
+      padding: 8px 14px 10px;
+    }
+
+    .exp-q-item {
+      padding: 8px 0;
+      border-bottom: 1px dashed #E2E8F0;
+    }
+
+    .exp-q-item:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .exp-q-label {
+      font-weight: 700;
+      color: #1E293B;
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+
+    .exp-ans-box {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 7px 10px;
+      color: #1E293B;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      font-size: 14px;
+    }
+
+    .exp-ans-box.is-mono {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+    }
+
+    .exp-ans-empty {
+      color: #94A3B8;
+      font-style: italic;
+    }
+
+    .exp-two-col {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+    }
+
+    .exp-col-half {
+      display: table-cell;
+      width: 50%;
+      vertical-align: top;
+    }
+
+    .exp-col-half:first-child {
+      padding-right: 6px;
+    }
+
+    .exp-col-half:last-child {
+      padding-left: 6px;
+    }
+
+    .exp-sub-head {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+
+    .exp-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      font-size: 13.5px;
+    }
+
+    .exp-table th,
+    .exp-table td {
+      border: 1px solid #CBD5E1;
+      padding: 7px 10px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .exp-table th {
+      background: #F1F5F9;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .exp-table td.mono-cell {
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    /* ================= RESPONSIVE MOBILE / TABLET ================= */
+    @media (max-width: 1120px) {
+      .noel-tl { width: 112px; }
+      .noel-tr { width: 138px; }
+      .noel-bl { width: 92px; }
+      .noel-br { width: 96px; }
+    }
+
+    @media (max-width: 768px) {
+      .noel-tl { width: 82px; }
+      .noel-tr { width: 104px; }
+      .noel-bl { width: 72px; }
+      .noel-br { width: 76px; }
+      .noel-corner { opacity: 0.92; }
+
+      body {
+        font-size: 15px;
+      }
+
+      .header-inner {
+        padding: 10px 14px 8px;
+      }
+
+      .header-top {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .header-title {
+        font-size: 16.5px;
+        text-align: center;
+      }
+
+      .header-controls {
+        justify-self: center;
+      }
+
+      .main-container {
+        padding: 14px 12px 36px;
+        gap: 16px;
+      }
+
+      .scroll-anchor {
+        scroll-margin-top: 112px;
+      }
+
+      .student-card,
+      .section-body,
+      .submit-card {
+        padding: 15px;
+      }
+
+      .section-header {
+        padding: 13px 15px;
+      }
+
+      .student-grid,
+      .sgk-gallery,
+      .two-col-inputs {
+        grid-template-columns: 1fr;
+      }
+
+      .radio-cards-grid.cols-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .question-box {
+        padding: 14px;
+      }
+
+      .question-header {
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .btn-primary {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .q3-table thead {
+        display: none;
+      }
+
+      .q3-table,
+      .q3-table tbody,
+      .q3-table tr,
+      .q3-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .q3-table tr {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border-strong);
+      }
+
+      .q3-table tr:last-child {
+        border-bottom: none;
+      }
+
+      .q3-table td {
+        padding: 4px 0;
+        border-bottom: none;
+        text-align: left;
+      }
+
+      .q3-idx {
+        width: auto;
+        text-align: left;
+        font-size: 13px;
+      }
+
+      .q3-table td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Nền giấy kraft Noel & hiệu ứng tuyết rơi -->
+  <div id="noel-backdrop" class="noel-backdrop" aria-hidden="true">
+    <img src="images/noel_tl.png" alt="" class="noel-corner noel-tl" decoding="async" />
+    <img src="images/noel_tr.png" alt="" class="noel-corner noel-tr" decoding="async" />
+    <img src="images/noel_bl.png" alt="" class="noel-corner noel-bl" decoding="async" />
+    <img src="images/noel_br.png" alt="" class="noel-corner noel-br" decoding="async" />
+  </div>
+  <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <div id="app-shell">
+    <!-- ================= STICKY HEADER ================= -->
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <div class="header-top">
+          <h1 class="header-title">
+            PHIẾU HỌC TẬP BÀI 16: NGÔN NGỮ LẬP TRÌNH BẬC CAO VÀ PYTHON – TIN HỌC 10
+          </h1>
+
+          <div class="header-controls">
+            <button type="button" class="btn-reset" id="btn-reset">
+              Xóa bài
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= MAIN WORKSHEET ================= -->
+    <main class="main-container">
+      <!-- Khung thông tin học sinh -->
+      <section id="thong-tin-hs" class="card student-card scroll-anchor" aria-labelledby="heading-student-info">
+        <h2 id="heading-student-info" class="card-heading">Thông tin học sinh</h2>
+
+        <div class="student-grid">
+          <div class="field-group" id="group-student-name">
+            <label for="student-name" class="field-label">
+              Họ và tên <span class="req-star" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="student-name"
+              class="text-input"
+              placeholder="VD: Nguyễn Minh Anh"
+              autocomplete="name"
+              required
+            />
+            <span class="field-error-msg">Vui lòng nhập Họ và tên của em.</span>
+          </div>
+
+          <div class="field-group" id="group-student-class">
+            <label for="student-class" class="field-label">
+              Lớp <span class="req-star" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="student-class"
+              class="text-input"
+              placeholder="VD: 10A1"
+              required
+            />
+            <span class="field-error-msg">Vui lòng nhập tên Lớp (VD: 10A1).</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PHẦN 1 ================= -->
+      <section id="muc-1" class="card section-1 scroll-anchor" aria-labelledby="heading-muc-1">
+        <div class="section-header">
+          <h2 id="heading-muc-1" class="section-title">PHẦN 1: NGÔN NGỮ LẬP TRÌNH BẬC CAO</h2>
+        </div>
+
+        <div class="section-body">
+          <!-- Bảng so sánh -->
+          <div class="resource-block">
+            <p class="resource-subcaption">
+              Minh họa phép cộng <code class="code-pill">5 + 3</code> viết bằng 3 loại ngôn ngữ lập trình:
+            </p>
+            <div class="table-scroll">
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th class="col-lang">Loại ngôn ngữ</th>
+                    <th class="col-example">Ví dụ minh họa phép cộng <code class="code-pill">5 + 3</code></th>
+                    <th class="col-feature">Đặc điểm</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <span class="lang-name">Ngôn ngữ máy</span>
+                      <span class="lang-sub">(Mã nhị phân)</span>
+                    </td>
+                    <td>
+                      <code class="code-snippet-box">10110000 00000101&#10;00000100 00000011</code>
+                    </td>
+                    <td>CPU hiểu trực tiếp, con người rất khó viết và đọc hiểu.</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="lang-name">Hợp ngữ</span>
+                      <span class="lang-sub">(Assembly)</span>
+                    </td>
+                    <td>
+                      <code class="code-snippet-box">MOV AL, 5&#10;ADD AL, 3</code>
+                    </td>
+                    <td>Dùng từ viết tắt tiếng Anh, vẫn phụ thuộc chặt vào phần cứng.</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="lang-name">Ngôn ngữ bậc cao</span>
+                      <span class="lang-sub">(Python)</span>
+                    </td>
+                    <td>
+                      <code class="code-snippet-box">kq = 5 + 3</code>
+                    </td>
+                    <td>Gần ngôn ngữ tự nhiên &amp; toán học, dễ viết và dễ hiểu nhất.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 2 ảnh SGK Mục 1 -->
+          <div class="resource-block">
+            <div class="sgk-gallery">
+              <figure class="sgk-figure">
+                <button
+                  type="button"
+                  class="sgk-thumb-btn"
+                  data-lightbox-src="images/muc1_tr86.png"
+                  data-lightbox-caption="SGK trang 86: Hình 16.1, các loại ngôn ngữ lập trình & chương trình dịch"
+                >
+                  <img
+                    src="images/muc1_tr86.png"
+                    alt="SGK trang 86: Hình 16.1, các loại ngôn ngữ lập trình và chương trình dịch"
+                    decoding="async"
+                  />
+                </button>
+                <figcaption class="sgk-caption-row">
+                  <span class="sgk-caption-text">SGK trang 86: Hình 16.1, các loại ngôn ngữ lập trình &amp; chương trình dịch</span>
+                  <span class="sgk-zoom-hint">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8" />
+                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                      <line x1="11" y1="8" x2="11" y2="14" />
+                      <line x1="8" y1="11" x2="14" y2="11" />
+                    </svg>
+                    Nhấn vào ảnh để phóng to
+                  </span>
+                </figcaption>
+              </figure>
+
+              <figure class="sgk-figure">
+                <button
+                  type="button"
+                  class="sgk-thumb-btn"
+                  data-lightbox-src="images/muc1_tr87.png"
+                  data-lightbox-caption="SGK trang 87: Giới thiệu ngôn ngữ Python & Khung ghi nhớ"
+                >
+                  <img
+                    src="images/muc1_tr87.png"
+                    alt="SGK trang 87: Giới thiệu ngôn ngữ Python và Khung ghi nhớ"
+                    decoding="async"
+                  />
+                </button>
+                <figcaption class="sgk-caption-row">
+                  <span class="sgk-caption-text">SGK trang 87: Giới thiệu ngôn ngữ Python &amp; Khung ghi nhớ</span>
+                  <span class="sgk-zoom-hint">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8" />
+                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                      <line x1="11" y1="8" x2="11" y2="14" />
+                      <line x1="8" y1="11" x2="14" y2="11" />
+                    </svg>
+                    Nhấn vào ảnh để phóng to
+                  </span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Các câu hỏi Phần 1 -->
+          <div class="questions-list">
+            <article class="question-box">
+              <div class="question-header">
+                <p class="question-prompt">
+                  <span class="q-num">Câu 1.1.</span> Ngôn ngữ lập trình là gì? Có những loại ngôn ngữ lập trình nào và vì sao ngôn ngữ máy, hợp ngữ lại gây khó khăn cho người lập trình?
+                </p>
+                <span class="q-status-pill" id="status-q1-1">Chưa trả lời</span>
+              </div>
+              <textarea
+                id="q1-1"
+                class="textarea-input"
+                placeholder="Nhập câu trả lời của em..."
+                aria-label="Câu 1.1"
+              ></textarea>
+            </article>
+
+            <article class="question-box">
+              <div class="question-header">
+                <p class="question-prompt">
+                  <span class="q-num">Câu 1.2.</span> Kể tên một số ngôn ngữ lập trình bậc cao thông dụng mà em biết.
+                </p>
+                <span class="q-status-pill" id="status-q1-2">Chưa trả lời</span>
+              </div>
+              <input
+                type="text"
+                id="q1-2"
+                class="text-input"
+                placeholder="Nhập tên các ngôn ngữ lập trình bậc cao..."
+                aria-label="Câu 1.2"
+              />
+            </article>
+
+            <article class="question-box">
+              <div class="question-header">
+                <p class="question-prompt">
+                  <span class="q-num">Câu 1.3.</span> Vì sao chương trình viết bằng ngôn ngữ bậc cao cần phải có "chương trình dịch" mới chạy được trên máy tính?
+                </p>
+                <span class="q-status-pill" id="status-q1-3">Chưa trả lời</span>
+              </div>
+              <textarea
+                id="q1-3"
+                class="textarea-input"
+                placeholder="Nhập câu trả lời của em..."
+                aria-label="Câu 1.3"
+              ></textarea>
+            </article>
+
+            <article class="question-box">
+              <div class="question-header">
+                <p class="question-prompt">
+                  <span class="q-num">Câu 1.4.</span> Python do ai sáng tạo ra, ra mắt năm nào? Nêu các ưu điểm nổi bật khiến Python phổ biến trong nghiên cứu và giáo dục.
+                </p>
+                <span class="q-status-pill" id="status-q1-4">Chưa trả lời</span>
+              </div>
+              <textarea
+                id="q1-4"
+                class="textarea-input"
+                placeholder="Nhập câu trả lời của em..."
+                aria-label="Câu 1.4"
+              ></textarea>
+            </article>
+
+            <article class="question-box">
+              <div class="question-header">
+                <p class="question-prompt">
+                  <span class="q-num">Câu 1.5.</span> Theo em, viết chương trình bằng loại ngôn ngữ lập trình nào dễ nhất?
+                </p>
+                <span class="q-status-pill" id="status-q1-5">Chưa trả lời</span>
+              </div>
+              <div class="radio-cards-grid" role="radiogroup" aria-label="Câu 1.5">
+                <label class="radio-card">
+                  <input type="radio" name="q1_5" value="A. Ngôn ngữ máy" />
+                  <span>A. Ngôn ngữ máy</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="q1_5" value="B. Hợp ngữ" />
+                  <span>B. Hợp ngữ</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="q1_5" value="C. Ngôn ngữ lập trình bậc cao" />
+                  <span>C. Ngôn ngữ lập trình bậc cao</span>
+                </label>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PHẦN 2 ================= -->
+      <section id="muc-2" class="card section-2 scroll-anchor" aria-labelledby="heading-muc-2">
+        <div class="section-header">
+          <h2 id="heading-muc-2" class="section-title">PHẦN 2: MÔI TRƯỜNG LẬP TRÌNH PYTHON (IDLE)</h2>
+        </div>
+
+        <div class="section-body">
+          <!-- 2 ảnh SGK Mục 2 -->
+          <div class="resource-block">
+            <div class="sgk-gallery">
+              <figure class="sgk-figure">
+                <button
+                  type="button"
+                  class="sgk-thumb-btn"
+                  data-lightbox-src="images/muc2_tr87.png"
+                  data-lightbox-caption="SGK trang 87: Hình 16.2 & Chế độ gõ lệnh trực tiếp"
+                >
+                  <img
+                    src="images/muc2_tr87.png"
+                    alt="SGK trang 87: Hình 16.2 và Chế độ gõ lệnh trực tiếp"
+                    decoding="async"
+                  />
+                </button>
+                <figcaption class="sgk-caption-row">
+                  <span class="sgk-caption-text">SGK trang 87: Hình 16.2 &amp; Chế độ gõ lệnh trực tiếp</span>
+                  <span class="sgk-zoom-hint">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8" />
+                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                      <line x1="11" y1="8" x2="11" y2="14" />
+                      <line x1="8" y1="11" x2="14" y2="11" />
+                    </svg>
+                    Nhấn vào ảnh để phóng to
+                  </span>
+                </figcaption>
+              </figure>
+
+              <figure class="sgk-figure">
+                <button
+                  type="button"
+                  class="sgk-thumb-btn"
+                  data-lightbox-src="images/muc2_tr88.png"
+                  data-lightbox-caption="SGK trang 88: Hình 16.3, Chế độ soạn thảo & Khung ghi nhớ"
+                >
+                  <img
+                    src="images/muc2_tr88.png"
+                    alt="SGK trang 88: Hình 16.3, Chế độ soạn thảo và Khung ghi nhớ"
+                    decoding="async"
+                  />
+                </button>
+                <figcaption class="sgk-caption-row">
+                  <span class="sgk-caption-text">SGK trang 88: Hình 16.3, Chế độ soạn thảo &amp; Khung ghi nhớ</span>
+                  <span class="sgk-zoom-hint">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8" />
+                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                      <line x1="11" y1="8" x2="11" y2="14" />
+                      <line x1="8" y1="11" x2="14" y2="11" />
+                    </svg>
+                    Nhấn vào ảnh để phóng to
+                  </span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Các câu hỏi Phần 2 -->
+          <div class="questions-list">
+            <article class="question-box">
+              <div class="question-header">
+                <p class="question-prompt">
+                  <span class="q-num">Câu 2.1 (SGK trang 88).</span> "Dấu nhắc <code class="code-pill">&gt;&gt;&gt;</code> chính là con trỏ soạn thảo chương trình Python. Đúng hay sai?"
+                </p>
+                <span class="q-status-pill" id="status-q2-1">Chưa trả lời</span>
+              </div>
+
+              <div class="radio-cards-grid cols-2" role="radiogroup" aria-label="Câu 2.1 chọn Đúng hoặc Sai">
+                <label class="radio-card">
+                  <input type="radio" name="q2_1_choice" value="Đúng" />
+                  <span>Đúng</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="q2_1_choice" value="Sai" />
+                  <span>Sai</span>
+                </label>
+              </div>
+            </article>
+
+            <article class="question-box">
+              <div class="question-header">
+                <p class="question-prompt">
+                  <span class="q-num">Câu 2.2 (SGK trang 88).</span> "Việc thực hiện câu lệnh ở chế độ gõ lệnh trực tiếp và chế độ soạn thảo có điểm gì giống nhau, khác nhau?"
+                </p>
+                <span class="q-status-pill" id="status-q2-2">Chưa trả lời</span>
+              </div>
+
+              <div class="two-col-inputs">
+                <div class="field-group">
+                  <label for="q2-2-same" class="sub-field-label">Điểm giống nhau</label>
+                  <textarea
+                    id="q2-2-same"
+                    class="textarea-input"
+                    placeholder="Nêu điểm giống nhau giữa hai chế độ..."
+                  ></textarea>
+                </div>
+                <div class="field-group">
+                  <label for="q2-2-diff" class="sub-field-label">Điểm khác nhau</label>
+                  <textarea
+                    id="q2-2-diff"
+                    class="textarea-input"
+                    placeholder="Nêu điểm khác nhau giữa hai chế độ..."
+                  ></textarea>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PHẦN 3 ================= -->
+      <section id="muc-3" class="card section-3 scroll-anchor" aria-labelledby="heading-muc-3">
+        <div class="section-header">
+          <h2 id="heading-muc-3" class="section-title">PHẦN 3: MỘT SỐ LỆNH PYTHON ĐẦU TIÊN</h2>
+        </div>
+
+        <div class="section-body">
+          <!-- 2 ảnh SGK Mục 3 -->
+          <div class="resource-block">
+            <div class="sgk-gallery">
+              <figure class="sgk-figure">
+                <button
+                  type="button"
+                  class="sgk-thumb-btn"
+                  data-lightbox-src="images/muc3_tr88.png"
+                  data-lightbox-caption="SGK trang 88: Ví dụ 1 (Kiểu dữ liệu) & Ví dụ 2 (Các phép toán)"
+                >
+                  <img
+                    src="images/muc3_tr88.png"
+                    alt="SGK trang 88: Ví dụ 1 Kiểu dữ liệu và Ví dụ 2 Các phép toán"
+                    decoding="async"
+                  />
+                </button>
+                <figcaption class="sgk-caption-row">
+                  <span class="sgk-caption-text">SGK trang 88: Ví dụ 1 (Kiểu dữ liệu) &amp; Ví dụ 2 (Các phép toán)</span>
+                  <span class="sgk-zoom-hint">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8" />
+                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                      <line x1="11" y1="8" x2="11" y2="14" />
+                      <line x1="8" y1="11" x2="14" y2="11" />
+                    </svg>
+                    Nhấn vào ảnh để phóng to
+                  </span>
+                </figcaption>
+              </figure>
+
+              <figure class="sgk-figure">
+                <button
+                  type="button"
+                  class="sgk-thumb-btn"
+                  data-lightbox-src="images/muc3_tr89.png"
+                  data-lightbox-caption="SGK trang 89: Ví dụ 3 lệnh print(), cú pháp & Khung ghi nhớ"
+                >
+                  <img
+                    src="images/muc3_tr89.png"
+                    alt="SGK trang 89: Ví dụ 3 lệnh print(), cú pháp và Khung ghi nhớ"
+                    decoding="async"
+                  />
+                </button>
+                <figcaption class="sgk-caption-row">
+                  <span class="sgk-caption-text">SGK trang 89: Ví dụ 3 lệnh <code class="code-pill">print()</code>, cú pháp &amp; Khung ghi nhớ</span>
+                  <span class="sgk-zoom-hint">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8" />
+                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                      <line x1="11" y1="8" x2="11" y2="14" />
+                      <line x1="8" y1="11" x2="14" y2="11" />
+                    </svg>
+                    Nhấn vào ảnh để phóng to
+                  </span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Các câu hỏi Phần 3 -->
+          <div class="questions-list">
+            <article class="question-box">
+              <div class="question-header">
+                <p class="question-prompt">
+                  <span class="q-num">Câu 3.1 (SGK trang 89).</span> Kết quả của mỗi lệnh sau là gì? Kết quả đó có kiểu dữ liệu nào?
+                </p>
+                <span class="q-status-pill" id="status-q3-1">Chưa trả lời</span>
+              </div>
+
+              <div class="q3-table-wrap">
+                <table class="q3-table">
+                  <thead>
+                    <tr>
+                      <th class="col-q3-stt">STT</th>
+                      <th class="col-q3-cmd">Câu lệnh Python</th>
+                      <th class="col-q3-res">Kết quả</th>
+                      <th class="col-q3-type">Kiểu dữ liệu</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="q3-idx">1</td>
+                      <td data-label="Câu lệnh Python">
+                        <code class="q3-cmd-code">&gt;&gt;&gt; 5/2</code>
+                      </td>
+                      <td data-label="Kết quả">
+                        <input
+                          type="text"
+                          class="text-input code-input q3-1-res"
+                          placeholder="Nhập kết quả..."
+                          aria-label="Kết quả lệnh 5/2"
+                        />
+                      </td>
+                      <td data-label="Kiểu dữ liệu">
+                        <select class="select-input q3-1-type" aria-label="Kiểu dữ liệu lệnh 5/2">
+                          <option value="">-- Chọn kiểu --</option>
+                          <option value="Số nguyên">Số nguyên</option>
+                          <option value="Số thực">Số thực</option>
+                          <option value="Xâu kí tự">Xâu kí tự</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="q3-idx">2</td>
+                      <td data-label="Câu lệnh Python">
+                        <code class="q3-cmd-code">&gt;&gt;&gt; 12 + 1.5</code>
+                      </td>
+                      <td data-label="Kết quả">
+                        <input
+                          type="text"
+                          class="text-input code-input q3-1-res"
+                          placeholder="Nhập kết quả..."
+                          aria-label="Kết quả lệnh 12 + 1.5"
+                        />
+                      </td>
+                      <td data-label="Kiểu dữ liệu">
+                        <select class="select-input q3-1-type" aria-label="Kiểu dữ liệu lệnh 12 + 1.5">
+                          <option value="">-- Chọn kiểu --</option>
+                          <option value="Số nguyên">Số nguyên</option>
+                          <option value="Số thực">Số thực</option>
+                          <option value="Xâu kí tự">Xâu kí tự</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="q3-idx">3</td>
+                      <td data-label="Câu lệnh Python">
+                        <code class="q3-cmd-code">&gt;&gt;&gt; "Bạn là học sinh lớp 10"</code>
+                      </td>
+                      <td data-label="Kết quả">
+                        <input
+                          type="text"
+                          class="text-input code-input q3-1-res"
+                          placeholder="Nhập kết quả..."
+                          aria-label="Kết quả lệnh xâu kí tự"
+                        />
+                      </td>
+                      <td data-label="Kiểu dữ liệu">
+                        <select class="select-input q3-1-type" aria-label="Kiểu dữ liệu lệnh xâu kí tự">
+                          <option value="">-- Chọn kiểu --</option>
+                          <option value="Số nguyên">Số nguyên</option>
+                          <option value="Số thực">Số thực</option>
+                          <option value="Xâu kí tự">Xâu kí tự</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="q3-idx">4</td>
+                      <td data-label="Câu lệnh Python">
+                        <code class="q3-cmd-code">&gt;&gt;&gt; 10 + 7/2</code>
+                      </td>
+                      <td data-label="Kết quả">
+                        <input
+                          type="text"
+                          class="text-input code-input q3-1-res"
+                          placeholder="Nhập kết quả..."
+                          aria-label="Kết quả lệnh 10 + 7/2"
+                        />
+                      </td>
+                      <td data-label="Kiểu dữ liệu">
+                        <select class="select-input q3-1-type" aria-label="Kiểu dữ liệu lệnh 10 + 7/2">
+                          <option value="">-- Chọn kiểu --</option>
+                          <option value="Số nguyên">Số nguyên</option>
+                          <option value="Số thực">Số thực</option>
+                          <option value="Xâu kí tự">Xâu kí tự</option>
+                        </select>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="question-box">
+              <div class="question-header">
+                <p class="question-prompt">
+                  <span class="q-num">Câu 3.2 (SGK trang 89).</span> Lệnh <code class="code-pill">&gt;&gt;&gt; print("13+10*3/2-3*2=", 13+10*3/2-3*2)</code> sẽ in ra màn hình kết quả chính xác là gì?
+                </p>
+                <span class="q-status-pill" id="status-q3-2">Chưa trả lời</span>
+              </div>
+              <input
+                type="text"
+                id="q3-2"
+                class="text-input code-input"
+                placeholder="Nhập chính xác kết quả in ra màn hình..."
+                aria-label="Câu 3.2"
+              />
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= KHU VỰC CUỐI TRANG: NỘP BÀI ================= -->
+      <section id="nop-bai" class="card submit-card scroll-anchor" aria-label="Tải phiếu nộp bài">
+        <button type="button" class="btn-primary" id="btn-export-png">
+          <span id="btn-export-label">Tải ảnh phiếu bài làm</span>
+        </button>
+
+        <div id="feedback-banner" class="feedback-banner" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= LIGHTBOX MODAL ================= -->
+  <div
+    id="lightbox-modal"
+    class="lightbox-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-caption"
+  >
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Đóng ảnh phóng to">
+      &times;
+    </button>
+    <div class="lightbox-dialog">
+      <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- ================= CONFIRMATION MODAL ================= -->
+  <div
+    id="confirm-modal"
+    class="modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirm-title"
+  >
+    <div class="modal-card">
+      <h3 id="confirm-title" class="modal-title"></h3>
+      <div id="confirm-body" class="modal-body"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="confirm-cancel"></button>
+        <button type="button" class="btn-primary" id="confirm-ok"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= OFFSCREEN EXPORT SUMMARY SHEET (960px, NO SGK IMAGES) ================= -->
+  <div id="export-wrapper" aria-hidden="true">
+    <div id="export-sheet" class="export-sheet"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'pht_tin10_bai16_kn_v1';
+
+      var Q3_COMMANDS = [
+        '>>> 5/2',
+        '>>> 12 + 1.5',
+        '>>> "Bạn là học sinh lớp 10"',
+        '>>> 10 + 7/2'
+      ];
+
+      var elStudentName = document.getElementById('student-name');
+      var elStudentClass = document.getElementById('student-class');
+      var elGroupName = document.getElementById('group-student-name');
+      var elGroupClass = document.getElementById('group-student-class');
+
+      var elQ11 = document.getElementById('q1-1');
+      var elQ12 = document.getElementById('q1-2');
+      var elQ13 = document.getElementById('q1-3');
+      var elQ14 = document.getElementById('q1-4');
+      var elQ15Radios = Array.prototype.slice.call(document.querySelectorAll('input[name="q1_5"]'));
+
+      var elQ21Radios = Array.prototype.slice.call(document.querySelectorAll('input[name="q2_1_choice"]'));
+      var elQ22Same = document.getElementById('q2-2-same');
+      var elQ22Diff = document.getElementById('q2-2-diff');
+
+      var elQ31Res = Array.prototype.slice.call(document.querySelectorAll('.q3-1-res'));
+      var elQ31Type = Array.prototype.slice.call(document.querySelectorAll('.q3-1-type'));
+      var elQ32 = document.getElementById('q3-2');
+
+      var elBtnReset = document.getElementById('btn-reset');
+      var elBtnExportPng = document.getElementById('btn-export-png');
+      var elBtnExportLabel = document.getElementById('btn-export-label');
+      var elFeedbackBanner = document.getElementById('feedback-banner');
+
+      var elExportWrapper = document.getElementById('export-wrapper');
+      var elExportSheet = document.getElementById('export-sheet');
+
+      var elLightbox = document.getElementById('lightbox-modal');
+      var elLightboxImg = document.getElementById('lightbox-img');
+      var elLightboxCaption = document.getElementById('lightbox-caption');
+      var elLightboxClose = document.getElementById('lightbox-close');
+      var lastLightboxTrigger = null;
+
+      var elConfirmModal = document.getElementById('confirm-modal');
+      var elConfirmTitle = document.getElementById('confirm-title');
+      var elConfirmBody = document.getElementById('confirm-body');
+      var elConfirmCancel = document.getElementById('confirm-cancel');
+      var elConfirmOk = document.getElementById('confirm-ok');
+      var confirmActionHandler = null;
+
+      var saveDebounceTimer = null;
+
+      function getDefaultState() {
+        return {
+          studentName: '',
+          studentClass: '',
+          q1_1: '',
+          q1_2: '',
+          q1_3: '',
+          q1_4: '',
+          q1_5: '',
+          q2_1_choice: '',
+          q2_2_same: '',
+          q2_2_diff: '',
+          q3_1: [
+            { result: '', type: '' },
+            { result: '', type: '' },
+            { result: '', type: '' },
+            { result: '', type: '' }
+          ],
+          q3_2: ''
+        };
+      }
+
+      function getCheckedRadioValue(radios) {
+        for (var i = 0; i < radios.length; i++) {
+          if (radios[i].checked) return radios[i].value;
+        }
+        return '';
+      }
+
+      function setCheckedRadioValue(radios, val) {
+        for (var i = 0; i < radios.length; i++) {
+          radios[i].checked = radios[i].value === val;
+        }
+      }
+
+      function collectState() {
+        var q3Rows = [];
+        for (var i = 0; i < 4; i++) {
+          q3Rows.push({
+            result: elQ31Res[i] ? elQ31Res[i].value : '',
+            type: elQ31Type[i] ? elQ31Type[i].value : ''
+          });
+        }
+        return {
+          studentName: elStudentName.value,
+          studentClass: elStudentClass.value,
+          q1_1: elQ11.value,
+          q1_2: elQ12.value,
+          q1_3: elQ13.value,
+          q1_4: elQ14.value,
+          q1_5: getCheckedRadioValue(elQ15Radios),
+          q2_1_choice: getCheckedRadioValue(elQ21Radios),
+          q2_2_same: elQ22Same.value,
+          q2_2_diff: elQ22Diff.value,
+          q3_1: q3Rows,
+          q3_2: elQ32.value
+        };
+      }
+
+      function applyState(state) {
+        var s = state || getDefaultState();
+        elStudentName.value = s.studentName || '';
+        elStudentClass.value = s.studentClass || '';
+
+        elQ11.value = s.q1_1 || '';
+        elQ12.value = s.q1_2 || '';
+        elQ13.value = s.q1_3 || '';
+        elQ14.value = s.q1_4 || '';
+        setCheckedRadioValue(elQ15Radios, s.q1_5 || '');
+
+        setCheckedRadioValue(elQ21Radios, s.q2_1_choice || '');
+        elQ22Same.value = s.q2_2_same || '';
+        elQ22Diff.value = s.q2_2_diff || '';
+
+        var rows = Array.isArray(s.q3_1) ? s.q3_1 : [];
+        for (var i = 0; i < 4; i++) {
+          var rowData = rows[i] || { result: '', type: '' };
+          if (elQ31Res[i]) elQ31Res[i].value = rowData.result || '';
+          if (elQ31Type[i]) elQ31Type[i].value = rowData.type || '';
+        }
+        elQ32.value = s.q3_2 || '';
+
+        elGroupName.classList.remove('has-error');
+        elGroupClass.classList.remove('has-error');
+        updateProgressUI(s);
+      }
+
+      function saveToLocalStorage(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Bỏ qua nếu trình duyệt chặn localStorage
+        }
+      }
+
+      function loadFromLocalStorage() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return getDefaultState();
+          var parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' ? parsed : getDefaultState();
+        } catch (err) {
+          return getDefaultState();
+        }
+      }
+
+      function setStatusPill(id, stateKind, text) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('is-done', 'is-partial');
+        if (stateKind === 'done') el.classList.add('is-done');
+        if (stateKind === 'partial') el.classList.add('is-partial');
+        el.textContent = text;
+      }
+
+      function evaluateQuestions(s) {
+        var trimmed = function (v) {
+          return String(v || '').trim().length > 0;
+        };
+
+        var done11 = trimmed(s.q1_1);
+        var done12 = trimmed(s.q1_2);
+        var done13 = trimmed(s.q1_3);
+        var done14 = trimmed(s.q1_4);
+        var done15 = trimmed(s.q1_5);
+        var done21 = trimmed(s.q2_1_choice);
+
+        var has22Same = trimmed(s.q2_2_same);
+        var has22Diff = trimmed(s.q2_2_diff);
+        var done22 = has22Same && has22Diff;
+        var partial22 = (has22Same || has22Diff) && !done22;
+
+        var q3FilledRows = 0;
+        var q3AnyField = false;
+        var rows = Array.isArray(s.q3_1) ? s.q3_1 : [];
+        for (var i = 0; i < 4; i++) {
+          var r = rows[i] || {};
+          var hasRes = trimmed(r.result);
+          var hasType = trimmed(r.type);
+          if (hasRes || hasType) q3AnyField = true;
+          if (hasRes && hasType) q3FilledRows++;
+        }
+        var done31 = q3FilledRows === 4;
+        var partial31 = q3AnyField && !done31;
+
+        var done32 = trimmed(s.q3_2);
+
+        var flags = [
+          { code: 'Câu 1.1', done: done11 },
+          { code: 'Câu 1.2', done: done12 },
+          { code: 'Câu 1.3', done: done13 },
+          { code: 'Câu 1.4', done: done14 },
+          { code: 'Câu 1.5', done: done15 },
+          { code: 'Câu 2.1', done: done21 },
+          {
+            code: 'Câu 2.2',
+            done: done22,
+            hint: !has22Same ? 'chưa nêu điểm giống nhau' : 'chưa nêu điểm khác nhau'
+          },
+          {
+            code: 'Câu 3.1',
+            done: done31,
+            hint: 'mới đủ ' + q3FilledRows + '/4 dòng'
+          },
+          { code: 'Câu 3.2', done: done32 }
+        ];
+
+        var count = 0;
+        var incomplete = [];
+        for (var j = 0; j < flags.length; j++) {
+          if (flags[j].done) {
+            count++;
+          } else {
+            incomplete.push(flags[j]);
+          }
+        }
+
+        return {
+          answeredCount: count,
+          total: 9,
+          incomplete: incomplete,
+          details: {
+            done11: done11,
+            done12: done12,
+            done13: done13,
+            done14: done14,
+            done15: done15,
+            done21: done21,
+            done22: done22,
+            partial22: partial22,
+            done31: done31,
+            partial31: partial31,
+            q3FilledRows: q3FilledRows,
+            done32: done32
+          }
+        };
+      }
+
+      function updateProgressUI(state) {
+        var s = state || collectState();
+        var res = evaluateQuestions(s);
+        var d = res.details;
+
+        setStatusPill('status-q1-1', d.done11 ? 'done' : 'idle', d.done11 ? 'Đã làm' : 'Chưa trả lời');
+        setStatusPill('status-q1-2', d.done12 ? 'done' : 'idle', d.done12 ? 'Đã làm' : 'Chưa trả lời');
+        setStatusPill('status-q1-3', d.done13 ? 'done' : 'idle', d.done13 ? 'Đã làm' : 'Chưa trả lời');
+        setStatusPill('status-q1-4', d.done14 ? 'done' : 'idle', d.done14 ? 'Đã làm' : 'Chưa trả lời');
+        setStatusPill('status-q1-5', d.done15 ? 'done' : 'idle', d.done15 ? 'Đã làm' : 'Chưa trả lời');
+        setStatusPill('status-q2-1', d.done21 ? 'done' : 'idle', d.done21 ? 'Đã làm' : 'Chưa trả lời');
+        setStatusPill(
+          'status-q2-2',
+          d.done22 ? 'done' : d.partial22 ? 'partial' : 'idle',
+          d.done22 ? 'Đã làm' : d.partial22 ? 'Chưa đủ 2 cột' : 'Chưa trả lời'
+        );
+        setStatusPill(
+          'status-q3-1',
+          d.done31 ? 'done' : d.partial31 ? 'partial' : 'idle',
+          d.done31 ? 'Đã làm' : d.partial31 ? 'Đã đủ ' + d.q3FilledRows + '/4 dòng' : 'Chưa trả lời'
+        );
+        setStatusPill('status-q3-2', d.done32 ? 'done' : 'idle', d.done32 ? 'Đã làm' : 'Chưa trả lời');
+      }
+
+      function scheduleSave() {
+        var state = collectState();
+        updateProgressUI(state);
+
+        if (elStudentName.value.trim().length > 0) elGroupName.classList.remove('has-error');
+        if (elStudentClass.value.trim().length > 0) elGroupClass.classList.remove('has-error');
+
+        clearTimeout(saveDebounceTimer);
+        saveDebounceTimer = setTimeout(function () {
+          saveDebounceTimer = null;
+          saveToLocalStorage(collectState());
+        }, 250);
+      }
+
+      function flushSave() {
+        clearTimeout(saveDebounceTimer);
+        saveDebounceTimer = null;
+        var state = collectState();
+        saveToLocalStorage(state);
+        updateProgressUI(state);
+      }
+
+      var allInputs = document.querySelectorAll('#app-shell input, #app-shell textarea, #app-shell select');
+      for (var k = 0; k < allInputs.length; k++) {
+        allInputs[k].addEventListener('input', scheduleSave);
+        allInputs[k].addEventListener('change', flushSave);
+      }
+
+      // ================= LIGHTBOX =================
+      function openLightbox(src, caption, triggerEl) {
+        lastLightboxTrigger = triggerEl || null;
+        elLightboxImg.src = src;
+        elLightboxImg.alt = caption;
+        elLightboxCaption.textContent = caption;
+        elLightbox.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        elLightboxClose.focus();
+      }
+
+      function closeLightbox() {
+        if (!elLightbox.classList.contains('is-open')) return;
+        elLightbox.classList.remove('is-open');
+        document.body.style.overflow = '';
+        elLightboxImg.src = '';
+        if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === 'function') {
+          lastLightboxTrigger.focus();
+        }
+      }
+
+      var thumbButtons = document.querySelectorAll('.sgk-thumb-btn');
+      for (var t = 0; t < thumbButtons.length; t++) {
+        thumbButtons[t].addEventListener('click', function () {
+          openLightbox(
+            this.getAttribute('data-lightbox-src'),
+            this.getAttribute('data-lightbox-caption'),
+            this
+          );
+        });
+      }
+
+      elLightboxClose.addEventListener('click', closeLightbox);
+      elLightbox.addEventListener('click', function (e) {
+        if (e.target === elLightbox || e.target.classList.contains('lightbox-dialog')) {
+          closeLightbox();
+        }
+      });
+
+      // ================= CONFIRM MODAL =================
+      function openConfirmModal(opts) {
+        elConfirmTitle.textContent = opts.title || 'Xác nhận';
+        elConfirmBody.innerHTML = '';
+
+        var p = document.createElement('p');
+        p.style.margin = '0';
+        p.textContent = opts.message || '';
+        elConfirmBody.appendChild(p);
+
+        if (Array.isArray(opts.listItems) && opts.listItems.length > 0) {
+          var ul = document.createElement('ul');
+          ul.className = 'modal-missing-list';
+          for (var i = 0; i < opts.listItems.length; i++) {
+            var li = document.createElement('li');
+            li.textContent = opts.listItems[i];
+            ul.appendChild(li);
+          }
+          elConfirmBody.appendChild(ul);
+        }
+
+        elConfirmCancel.textContent = opts.cancelText || 'Hủy';
+        elConfirmOk.textContent = opts.okText || 'Đồng ý';
+        elConfirmOk.className = opts.danger ? 'btn-modal-danger' : 'btn-primary';
+        confirmActionHandler = opts.onConfirm || null;
+
+        elConfirmModal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        elConfirmOk.focus();
+      }
+
+      function closeConfirmModal() {
+        if (!elConfirmModal.classList.contains('is-open')) return;
+        elConfirmModal.classList.remove('is-open');
+        document.body.style.overflow = '';
+        confirmActionHandler = null;
+      }
+
+      elConfirmCancel.addEventListener('click', closeConfirmModal);
+      elConfirmOk.addEventListener('click', function () {
+        var handler = confirmActionHandler;
+        closeConfirmModal();
+        if (typeof handler === 'function') handler();
+      });
+      elConfirmModal.addEventListener('click', function (e) {
+        if (e.target === elConfirmModal) closeConfirmModal();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (elLightbox.classList.contains('is-open')) {
+            closeLightbox();
+          } else if (elConfirmModal.classList.contains('is-open')) {
+            closeConfirmModal();
+          }
+        }
+      });
+
+      // ================= RESET BUTTON =================
+      elBtnReset.addEventListener('click', function () {
+        openConfirmModal({
+          title: 'Xóa toàn bộ bài làm?',
+          message:
+            'Thao tác này sẽ xóa sạch Họ tên, Lớp và toàn bộ câu trả lời đã lưu trên máy này để học sinh tiết sau làm bài mới. Em có chắc chắn muốn xóa không?',
+          cancelText: 'Giữ lại bài',
+          okText: 'Xóa sạch bài làm',
+          danger: true,
+          onConfirm: function () {
+            clearTimeout(saveDebounceTimer);
+            saveDebounceTimer = null;
+            try {
+              localStorage.removeItem(STORAGE_KEY);
+            } catch (err) {
+              // ignore
+            }
+            applyState(getDefaultState());
+            hideFeedback();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      });
+
+      // ================= EXPORT HELPERS =================
+      function showFeedback(kind, message) {
+        elFeedbackBanner.className = 'feedback-banner is-visible ' + (kind === 'error' ? 'is-error' : 'is-success');
+        elFeedbackBanner.textContent = message;
+      }
+
+      function hideFeedback() {
+        elFeedbackBanner.className = 'feedback-banner';
+        elFeedbackBanner.textContent = '';
+      }
+
+      function toAsciiSlug(str) {
+        var s = String(str || '')
+          .replace(/đ/g, 'd')
+          .replace(/Đ/g, 'D')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .trim()
+          .replace(/[^a-zA-Z0-9]+/g, '_')
+          .replace(/^_+|_+$/g, '');
+        return s || 'HocSinh';
+      }
+
+      function formatNowVietnamese() {
+        var d = new Date();
+        var pad = function (n) {
+          return n < 10 ? '0' + n : String(n);
+        };
+        return (
+          pad(d.getHours()) +
+          ':' +
+          pad(d.getMinutes()) +
+          ' - ' +
+          pad(d.getDate()) +
+          '/' +
+          pad(d.getMonth() + 1) +
+          '/' +
+          d.getFullYear()
+        );
+      }
+
+      function createAnswerBox(value, isMono) {
+        var box = document.createElement('div');
+        box.className = 'exp-ans-box' + (isMono ? ' is-mono' : '');
+        var trimmed = String(value || '').trim();
+        if (trimmed.length > 0) {
+          box.textContent = value;
+        } else {
+          var emptySpan = document.createElement('span');
+          emptySpan.className = 'exp-ans-empty';
+          emptySpan.textContent = '(Chưa trả lời)';
+          box.appendChild(emptySpan);
+        }
+        return box;
+      }
+
+      function createExportQuestionItem(labelText, answerNode) {
+        var item = document.createElement('div');
+        item.className = 'exp-q-item';
+
+        var label = document.createElement('div');
+        label.className = 'exp-q-label';
+        label.textContent = labelText;
+
+        item.appendChild(label);
+        item.appendChild(answerNode);
+        return item;
+      }
+
+      function buildExportSummary(state) {
+        var s = state || collectState();
+        var evalResult = evaluateQuestions(s);
+        elExportSheet.innerHTML = '';
+
+        var header = document.createElement('div');
+        header.className = 'exp-header';
+
+        var title = document.createElement('h1');
+        title.className = 'exp-title';
+        title.textContent = 'PHIẾU HỌC TẬP BÀI 16: NGÔN NGỮ LẬP TRÌNH BẬC CAO VÀ PYTHON – TIN HỌC 10';
+
+        var metaGrid = document.createElement('div');
+        metaGrid.className = 'exp-meta-grid';
+
+        var metaItems = [
+          { label: 'Họ và tên', val: s.studentName.trim() || '(Chưa nhập)' },
+          { label: 'Lớp', val: s.studentClass.trim() || '(Chưa nhập)' },
+          { label: 'Thời gian hoàn thành', val: formatNowVietnamese() },
+          { label: 'Tiến độ', val: evalResult.answeredCount + '/' + evalResult.total + ' câu' }
+        ];
+
+        for (var i = 0; i < metaItems.length; i++) {
+          var box = document.createElement('div');
+          box.className = 'exp-meta-item';
+          var lbl = document.createElement('span');
+          lbl.className = 'exp-meta-label';
+          lbl.textContent = metaItems[i].label;
+          var val = document.createElement('span');
+          val.className = 'exp-meta-val';
+          val.textContent = metaItems[i].val;
+          box.appendChild(lbl);
+          box.appendChild(val);
+          metaGrid.appendChild(box);
+        }
+
+        header.appendChild(title);
+        header.appendChild(metaGrid);
+        elExportSheet.appendChild(header);
+
+        // PHẦN 1
+        var sec1 = document.createElement('div');
+        sec1.className = 'exp-section exp-sec-1';
+        var sec1Title = document.createElement('h2');
+        sec1Title.className = 'exp-section-title';
+        sec1Title.textContent = 'PHẦN 1: NGÔN NGỮ LẬP TRÌNH BẬC CAO';
+        sec1.appendChild(sec1Title);
+
+        var list1 = document.createElement('div');
+        list1.className = 'exp-q-list';
+        list1.appendChild(
+          createExportQuestionItem(
+            'Câu 1.1. Ngôn ngữ lập trình là gì? Có những loại ngôn ngữ lập trình nào và vì sao ngôn ngữ máy, hợp ngữ lại gây khó khăn cho người lập trình?',
+            createAnswerBox(s.q1_1, false)
+          )
+        );
+        list1.appendChild(
+          createExportQuestionItem(
+            'Câu 1.2. Kể tên một số ngôn ngữ lập trình bậc cao thông dụng mà em biết.',
+            createAnswerBox(s.q1_2, false)
+          )
+        );
+        list1.appendChild(
+          createExportQuestionItem(
+            'Câu 1.3. Vì sao chương trình viết bằng ngôn ngữ bậc cao cần phải có "chương trình dịch" mới chạy được trên máy tính?',
+            createAnswerBox(s.q1_3, false)
+          )
+        );
+        list1.appendChild(
+          createExportQuestionItem(
+            'Câu 1.4. Python do ai sáng tạo ra, ra mắt năm nào? Nêu các ưu điểm nổi bật khiến Python phổ biến trong nghiên cứu và giáo dục.',
+            createAnswerBox(s.q1_4, false)
+          )
+        );
+        list1.appendChild(
+          createExportQuestionItem(
+            'Câu 1.5. Theo em, viết chương trình bằng loại ngôn ngữ lập trình nào dễ nhất?',
+            createAnswerBox(s.q1_5, false)
+          )
+        );
+        sec1.appendChild(list1);
+        elExportSheet.appendChild(sec1);
+
+        // PHẦN 2
+        var sec2 = document.createElement('div');
+        sec2.className = 'exp-section exp-sec-2';
+        var sec2Title = document.createElement('h2');
+        sec2Title.className = 'exp-section-title';
+        sec2Title.textContent = 'PHẦN 2: MÔI TRƯỜNG LẬP TRÌNH PYTHON (IDLE)';
+        sec2.appendChild(sec2Title);
+
+        var list2 = document.createElement('div');
+        list2.className = 'exp-q-list';
+
+        list2.appendChild(
+          createExportQuestionItem(
+            'Câu 2.1 (SGK trang 88). "Dấu nhắc >>> chính là con trỏ soạn thảo chương trình Python. Đúng hay sai?"',
+            createAnswerBox(s.q2_1_choice, false)
+          )
+        );
+
+        var q22Grid = document.createElement('div');
+        q22Grid.className = 'exp-two-col';
+
+        var colSame = document.createElement('div');
+        colSame.className = 'exp-col-half';
+        var sameLbl = document.createElement('div');
+        sameLbl.className = 'exp-sub-head';
+        sameLbl.textContent = 'Điểm giống nhau:';
+        colSame.appendChild(sameLbl);
+        colSame.appendChild(createAnswerBox(s.q2_2_same, false));
+
+        var colDiff = document.createElement('div');
+        colDiff.className = 'exp-col-half';
+        var diffLbl = document.createElement('div');
+        diffLbl.className = 'exp-sub-head';
+        diffLbl.textContent = 'Điểm khác nhau:';
+        colDiff.appendChild(diffLbl);
+        colDiff.appendChild(createAnswerBox(s.q2_2_diff, false));
+
+        q22Grid.appendChild(colSame);
+        q22Grid.appendChild(colDiff);
+        list2.appendChild(
+          createExportQuestionItem(
+            'Câu 2.2 (SGK trang 88). "Việc thực hiện câu lệnh ở chế độ gõ lệnh trực tiếp và chế độ soạn thảo có điểm gì giống nhau, khác nhau?"',
+            q22Grid
+          )
+        );
+
+        sec2.appendChild(list2);
+        elExportSheet.appendChild(sec2);
+
+        // PHẦN 3
+        var sec3 = document.createElement('div');
+        sec3.className = 'exp-section exp-sec-3';
+        var sec3Title = document.createElement('h2');
+        sec3Title.className = 'exp-section-title';
+        sec3Title.textContent = 'PHẦN 3: MỘT SỐ LỆNH PYTHON ĐẦU TIÊN';
+        sec3.appendChild(sec3Title);
+
+        var list3 = document.createElement('div');
+        list3.className = 'exp-q-list';
+
+        var expTable = document.createElement('table');
+        expTable.className = 'exp-table';
+        var thead = document.createElement('thead');
+        thead.innerHTML =
+          '<tr><th style="width:46px;text-align:center;">STT</th><th style="width:40%;">Câu lệnh</th><th style="width:30%;">Kết quả</th><th style="width:24%;">Kiểu dữ liệu</th></tr>';
+        expTable.appendChild(thead);
+
+        var tbody = document.createElement('tbody');
+        for (var r = 0; r < 4; r++) {
+          var tr = document.createElement('tr');
+          var rowVal = (s.q3_1 && s.q3_1[r]) || { result: '', type: '' };
+
+          var tdIdx = document.createElement('td');
+          tdIdx.style.textAlign = 'center';
+          tdIdx.textContent = String(r + 1);
+
+          var tdCmd = document.createElement('td');
+          tdCmd.className = 'mono-cell';
+          tdCmd.textContent = Q3_COMMANDS[r];
+
+          var tdRes = document.createElement('td');
+          tdRes.className = 'mono-cell';
+          if (String(rowVal.result || '').trim()) {
+            tdRes.textContent = rowVal.result;
+          } else {
+            var e1 = document.createElement('span');
+            e1.className = 'exp-ans-empty';
+            e1.textContent = '(Trống)';
+            tdRes.appendChild(e1);
+          }
+
+          var tdType = document.createElement('td');
+          if (String(rowVal.type || '').trim()) {
+            tdType.textContent = rowVal.type;
+          } else {
+            var e2 = document.createElement('span');
+            e2.className = 'exp-ans-empty';
+            e2.textContent = '(Chưa chọn)';
+            tdType.appendChild(e2);
+          }
+
+          tr.appendChild(tdIdx);
+          tr.appendChild(tdCmd);
+          tr.appendChild(tdRes);
+          tr.appendChild(tdType);
+          tbody.appendChild(tr);
+        }
+        expTable.appendChild(tbody);
+
+        list3.appendChild(
+          createExportQuestionItem(
+            'Câu 3.1 (SGK trang 89). Kết quả của mỗi lệnh sau là gì? Kết quả đó có kiểu dữ liệu nào?',
+            expTable
+          )
+        );
+
+        list3.appendChild(
+          createExportQuestionItem(
+            'Câu 3.2 (SGK trang 89). Lệnh >>> print("13+10*3/2-3*2=", 13+10*3/2-3*2) sẽ in ra màn hình kết quả chính xác là gì?',
+            createAnswerBox(s.q3_2, true)
+          )
+        );
+
+        sec3.appendChild(list3);
+        elExportSheet.appendChild(sec3);
+      }
+
+      function validateStudentInfo() {
+        var nameOk = elStudentName.value.trim().length > 0;
+        var classOk = elStudentClass.value.trim().length > 0;
+
+        elGroupName.classList.toggle('has-error', !nameOk);
+        elGroupClass.classList.toggle('has-error', !classOk);
+
+        if (!nameOk || !classOk) {
+          showFeedback(
+            'error',
+            'Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi tải phiếu nộp bài.'
+          );
+          var targetEl = !nameOk ? elStudentName : elStudentClass;
+          document.getElementById('thong-tin-hs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setTimeout(function () {
+            targetEl.focus({ preventScroll: true });
+          }, 300);
+          return false;
+        }
+        return true;
+      }
+
+      async function generateAndDownloadPng() {
+        hideFeedback();
+        if (typeof window.html2canvas !== 'function') {
+          showFeedback(
+            'error',
+            'Không thể tải thư viện tạo ảnh PNG (vui lòng kiểm tra kết nối mạng và thử lại).'
+          );
+          return;
+        }
+
+        var state = collectState();
+        buildExportSummary(state);
+
+        elBtnExportPng.disabled = true;
+        elBtnExportLabel.textContent = 'Đang tạo ảnh PNG...';
+
+        try {
+          if (document.fonts && document.fonts.ready) {
+            await document.fonts.ready;
+          }
+
+          elExportWrapper.style.display = 'block';
+          elExportWrapper.style.position = 'fixed';
+          elExportWrapper.style.left = '0';
+          elExportWrapper.style.top = '0';
+          elExportWrapper.style.width = '960px';
+          elExportWrapper.style.zIndex = '-1';
+
+          var sheetHeight = elExportSheet.offsetHeight || elExportSheet.scrollHeight;
+
+          var canvas = await window.html2canvas(elExportSheet, {
+            scale: 2,
+            backgroundColor: '#FFFFFF',
+            useCORS: true,
+            logging: false,
+            width: 960,
+            height: sheetHeight,
+            windowWidth: 960,
+            x: 0,
+            y: 0,
+            scrollX: 0,
+            scrollY: 0,
+            onclone: function (clonedDoc) {
+              var bg = clonedDoc.getElementById('noel-backdrop');
+              if (bg) bg.style.display = 'none';
+              var snow = clonedDoc.getElementById('snow-canvas');
+              if (snow) snow.style.display = 'none';
+              var app = clonedDoc.getElementById('app-shell');
+              if (app) app.style.display = 'none';
+              var wrap = clonedDoc.getElementById('export-wrapper');
+              if (wrap) {
+                wrap.style.display = 'block';
+                wrap.style.position = 'static';
+                wrap.style.left = '0';
+                wrap.style.top = '0';
+                wrap.style.zIndex = 'auto';
+              }
+            }
+          });
+
+          var fileName =
+            'PhieuHocTap_Bai16_' +
+            toAsciiSlug(state.studentClass) +
+            '_' +
+            toAsciiSlug(state.studentName) +
+            '.png';
+
+          var dataUrl = canvas.toDataURL('image/png');
+          var link = document.createElement('a');
+          link.download = fileName;
+          link.href = dataUrl;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+
+          showFeedback(
+            'success',
+            'Đã tạo và tải xuống tệp "' + fileName + '" thành công!'
+          );
+        } catch (err) {
+          showFeedback(
+            'error',
+            'Đã xảy ra lỗi khi xuất ảnh PNG. Vui lòng thử lại.'
+          );
+        } finally {
+          elExportWrapper.removeAttribute('style');
+          elExportSheet.innerHTML = '';
+          elBtnExportPng.disabled = false;
+          elBtnExportLabel.textContent = 'Tải ảnh phiếu bài làm';
+        }
+      }
+
+      elBtnExportPng.addEventListener('click', function () {
+        if (!validateStudentInfo()) return;
+
+        var state = collectState();
+        var evalResult = evaluateQuestions(state);
+
+        if (evalResult.incomplete.length > 0) {
+          var listItems = evalResult.incomplete.map(function (item) {
+            return item.hint ? item.code + ' (' + item.hint + ')' : item.code;
+          });
+          openConfirmModal({
+            title: 'Phiếu học tập vẫn còn câu chưa hoàn thành',
+            message:
+              'Em vẫn còn ' +
+              evalResult.incomplete.length +
+              '/' +
+              evalResult.total +
+              ' câu chưa điền đủ nội dung bên dưới. Em có muốn quay lại làm tiếp không?',
+            listItems: listItems,
+            cancelText: 'Quay lại làm tiếp',
+            okText: 'Vẫn tải ảnh PNG',
+            danger: false,
+            onConfirm: function () {
+              generateAndDownloadPng();
+            }
+          });
+          return;
+        }
+
+        generateAndDownloadPng();
+      });
+
+      window.addEventListener('pagehide', function () {
+        if (saveDebounceTimer) flushSave();
+      });
+
+      // ================= NOEL HEADER OFFSET & LIGHTWEIGHT SNOW =================
+      var elSiteHeader = document.getElementById('site-header');
+      function syncHeaderHeight() {
+        if (elSiteHeader && elSiteHeader.offsetHeight) {
+          document.documentElement.style.setProperty('--header-h', elSiteHeader.offsetHeight + 'px');
+        }
+      }
+
+      var elSnowCanvas = document.getElementById('snow-canvas');
+      var snowCtx = elSnowCanvas && elSnowCanvas.getContext ? elSnowCanvas.getContext('2d') : null;
+      var prefersReducedMotion =
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      var snowFlakes = [];
+      var snowWidth = 0;
+      var snowHeight = 0;
+      var snowRafId = 0;
+      var snowLastTs = 0;
+      var resizeTimer = null;
+
+      function initSnowFlakes() {
+        if (!snowCtx) return;
+        snowWidth = window.innerWidth || 1024;
+        snowHeight = window.innerHeight || 768;
+        elSnowCanvas.width = snowWidth;
+        elSnowCanvas.height = snowHeight;
+
+        var targetCount = snowWidth < 768 ? 18 : 34;
+        snowFlakes = [];
+        for (var i = 0; i < targetCount; i++) {
+          snowFlakes.push({
+            x: Math.random() * snowWidth,
+            y: Math.random() * snowHeight,
+            r: 1.6 + Math.random() * 2.3,
+            vy: 26 + Math.random() * 34,
+            swayAmp: 10 + Math.random() * 14,
+            swaySpeed: 0.7 + Math.random() * 0.9,
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.52 + Math.random() * 0.36
+          });
+        }
+      }
+
+      function tickSnow(ts) {
+        if (!snowCtx || document.hidden) {
+          snowRafId = 0;
+          return;
+        }
+        if (!snowLastTs) snowLastTs = ts;
+        var dt = Math.min((ts - snowLastTs) / 1000, 0.05);
+        snowLastTs = ts;
+
+        snowCtx.clearRect(0, 0, snowWidth, snowHeight);
+        for (var i = 0; i < snowFlakes.length; i++) {
+          var f = snowFlakes[i];
+          f.y += f.vy * dt;
+          f.phase += f.swaySpeed * dt;
+          var drawX = f.x + Math.sin(f.phase) * f.swayAmp;
+
+          if (f.y - f.r > snowHeight) {
+            f.y = -f.r - 4;
+            f.x = Math.random() * snowWidth;
+          }
+
+          snowCtx.fillStyle = 'rgba(255, 255, 255, ' + f.alpha.toFixed(2) + ')';
+          snowCtx.beginPath();
+          snowCtx.arc(drawX, f.y, f.r, 0, Math.PI * 2);
+          snowCtx.fill();
+        }
+        snowRafId = window.requestAnimationFrame(tickSnow);
+      }
+
+      function startSnow() {
+        if (!snowCtx || prefersReducedMotion || document.hidden || snowRafId) return;
+        snowLastTs = 0;
+        snowRafId = window.requestAnimationFrame(tickSnow);
+      }
+
+      function stopSnow() {
+        if (snowRafId && typeof window.cancelAnimationFrame === 'function') {
+          window.cancelAnimationFrame(snowRafId);
+        }
+        snowRafId = 0;
+      }
+
+      syncHeaderHeight();
+      if (snowCtx && !prefersReducedMotion) {
+        initSnowFlakes();
+        startSnow();
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) {
+            stopSnow();
+          } else {
+            startSnow();
+          }
+        });
+      }
+
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          syncHeaderHeight();
+          if (snowCtx && !prefersReducedMotion) initSnowFlakes();
+        }, 160);
+      });
+
+      // ================= INITIALIZE =================
+      applyState(loadFromLocalStorage());
+    })();
+  </script>
+</body>
+</html>
